@@ -1,0 +1,16 @@
+<a href="/">
+    <h1>Logo</h1>
+</a>
+<form action="{% url 'home' %}" method="GET">
+    <input type="text" name='q' placeholder="Search Room ...">
+</form>
+
+<div>
+    {% if request.user.is_authenticated %}
+    <p>Welcome, {{ request.user.username }}!</p>
+    <a href="{%url 'logout' %}">logout</a>
+    {% else %}
+    <a href="{%url 'login' %}">login</a>
+    {% endif %}
+</div>
+<hr>
